@@ -1,6 +1,7 @@
 allprojects {
     repositories {
-        jcenter()
+        google()
+        mavenCentral()
     }
 }
 
@@ -9,55 +10,81 @@ allprojects {
 ext {
 
     // Sdk and tools versions
-    buildToolsVersion = '25.0.2'
-    minSdkVersion = 16
-    targetSdkVersion = 25
-    compileSdkVersion = 25
+    buildToolsVersion = '34.0.0'
+    minSdkVersion = 21
+    targetSdkVersion = 34
+    compileSdkVersion = 34
 
 
-    // Library versions
-    supportLibraryVersion = '25.3.1'
-    constraintLayoutVersion = "1.0.2"
-    rxjava2Version = '2.0.6'
-    rxAndroidVersion = '2.0.1'
-    rxJavaIneropVersion = '0.10.0'
-    dagger2Version = '2.8'
-    butterKnifeVersion = '8.5.1'
-    retrofitVersion = '2.3.0'
-    stethoVersion =  '1.5.0'
-    okhttpVersion = '3.8.0'
-    autoValueVersion = '1.4'
-    autoValueGsonVersion = '0.4.6'
-    autoValueParcelVersion = '0.2.5'
-    autoValueParcelVersion = '0.2.5'
-    gsonVersion = '2.8.0'
-    sqlBriteVersion = '1.1.1'
-    calligraphyVersion = '2.2.0'
-    timberVersion = '4.5.1'
-    exoPlayerVersion = 'r2.4.1'
-    picassoVersion = '2.5.2'
+    // Library versions - AndroidX
+    appCompatVersion = '1.6.1'
+    materialVersion = '1.11.0'
+    constraintLayoutVersion = '2.1.4'
+    cardViewVersion = '1.0.0'
+    recyclerViewVersion = '1.3.2'
+    legacySupportVersion = '1.0.0'
+
+    // Reactive
+    rxjava3Version = '3.1.8'
+    rxAndroidVersion = '3.0.2'
+
+    // Dependency Injection
+    dagger2Version = '2.50'
+
+    // View Binding
+    butterKnifeVersion = '10.2.3'
+
+    // Networking
+    retrofitVersion = '2.9.0'
+    stethoVersion = '1.6.0'
+    okhttpVersion = '4.12.0'
+
+    // Code Generation
+    autoValueVersion = '1.10.4'
+    autoValueGsonVersion = '1.3.1'
+    autoValueParcelVersion = '0.2.9'
+
+    // Data
+    gsonVersion = '2.10.1'
+
+    // Database (SqlBrite is deprecated, consider Room)
+    sqlBriteVersion = '2.0.0'
+    roomVersion = '2.6.1'
+
+    // UI
+    calligraphyVersion = '2.3.0'
+
+    // Logging
+    timberVersion = '5.0.1'
+
+    // Media
+    exoPlayerVersion = '2.19.1'
+
+    // Image Loading
+    picassoVersion = '2.8'
+    glideVersion = '4.16.0'
 
 
     // Test versions
-    junitVersion = '4.12'
-    espressoVersion = '2.2.2'
-    mockitoVersion = '2.7.1'
+    junitVersion = '4.13.2'
+    espressoVersion = '3.5.1'
+    mockitoVersion = '5.8.0'
+    testRunnerVersion = '1.5.2'
 
 
-    // Library dependencies
+    // Library dependencies - AndroidX
     supportDependencies = [
-            appCompat       : "com.android.support:appcompat-v7:${supportLibraryVersion}",
-            support         : "com.android.support:support-v4:${supportLibraryVersion}",
-            design          : "com.android.support:design:${supportLibraryVersion}",
-            cardView        : "com.android.support:cardview-v7:${supportLibraryVersion}",
-            recyclerView    : "com.android.support:recyclerview-v7:${supportLibraryVersion}",
-            constraintLayout: "com.android.support.constraint:constraint-layout:${constraintLayoutVersion}",
+            appCompat       : "androidx.appcompat:appcompat:${appCompatVersion}",
+            support         : "androidx.legacy:legacy-support-v4:${legacySupportVersion}",
+            material        : "com.google.android.material:material:${materialVersion}",
+            cardView        : "androidx.cardview:cardview:${cardViewVersion}",
+            recyclerView    : "androidx.recyclerview:recyclerview:${recyclerViewVersion}",
+            constraintLayout: "androidx.constraintlayout:constraintlayout:${constraintLayoutVersion}",
     ]
 
     rxDependencies = [
-            rxJava       : "io.reactivex.rxjava2:rxjava:${rxjava2Version}",
-            rxAndroid    : "io.reactivex.rxjava2:rxandroid:${rxAndroidVersion}",
-            rxJavaInterop: "com.github.akarnokd:rxjava2-interop:${rxJavaIneropVersion}"
+            rxJava   : "io.reactivex.rxjava3:rxjava:${rxjava3Version}",
+            rxAndroid: "io.reactivex.rxjava3:rxandroid:${rxAndroidVersion}"
     ]
 
     daggerDependencies = [
@@ -72,7 +99,7 @@ ext {
 
     retrofitDependencies = [
             retrofit     : "com.squareup.retrofit2:retrofit:${retrofitVersion}",
-            rxJavaAdapter: "com.squareup.retrofit2:adapter-rxjava2:${retrofitVersion}",
+            rxJavaAdapter: "com.squareup.retrofit2:adapter-rxjava3:${retrofitVersion}",
             gsonConverter: "com.squareup.retrofit2:converter-gson:${retrofitVersion}",
     ]
 
@@ -108,17 +135,13 @@ ext {
     mockitoDependency = "org.mockito:mockito-core:${mockitoVersion}"
 
 
-    espressoExcludeGroups = [
-            group1: "com.android.support", module1: "support-annotations",
-            group2: "com.android.support", module2: "support-v4",
-            group3: "com.android.support", module3: "appcompat-v7",
-            group4: "com.android.support", module4: "design",
-            group5: "com.android.support", module5: "recyclerview-v7",
-    ]
-    espressoDependency = "com.android.support.test.espresso:espresso-core:${espressoVersion}"
-    espressoContribDependency = "com.android.support.test.espresso:espresso-contrib:${espressoVersion}"
-    espressoIntentsDependency = "com.android.support.test.espresso:espresso-intents:${espressoVersion}"
-    espressoIdlingResDependency = "com.android.support.test.espresso:espresso-idling-resource:${espressoVersion}"
+    // AndroidX Test dependencies
+    testRunnerDependency = "androidx.test:runner:${testRunnerVersion}"
+    testRulesDependency = "androidx.test:rules:${testRunnerVersion}"
+    espressoDependency = "androidx.test.espresso:espresso-core:${espressoVersion}"
+    espressoContribDependency = "androidx.test.espresso:espresso-contrib:${espressoVersion}"
+    espressoIntentsDependency = "androidx.test.espresso:espresso-intents:${espressoVersion}"
+    espressoIdlingResDependency = "androidx.test.espresso:espresso-idling-resource:${espressoVersion}"
 
 }
 

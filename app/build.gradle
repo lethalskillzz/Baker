@@ -1,19 +1,9 @@
-buildscript {
-    repositories {
-        jcenter()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:2.3.3'
-        classpath 'me.tatarka:gradle-retrolambda:3.6.1'
-    }
-}
-
 apply plugin: 'com.android.application'
-apply plugin: 'me.tatarka.retrolambda'
 apply from: '../config/quality/quality.gradle'
 
 
 android {
+    namespace "com.lethalskillzz.baker"
     compileSdkVersion rootProject.ext.compileSdkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     defaultConfig {
@@ -22,7 +12,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -36,14 +26,13 @@ android {
         }
     }
 
-    dexOptions {
-        javaMaxHeapSize "12g"
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 
-
-    compileOptions {
-        targetCompatibility 1.8
-        sourceCompatibility 1.8
+    buildFeatures {
+        buildConfig true
     }
 
     packagingOptions {
@@ -55,7 +44,7 @@ android {
 
 
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
 
 
     // Library definitions
@@ -79,98 +68,75 @@ dependencies {
     def junit = rootProject.ext.junitDependency
     def mockito = rootProject.ext.mockitoDependency
     def espresso = rootProject.ext.espressoDependency
-    def espressoExclude = rootProject.ext.espressoExcludeGroups
     def espressoContrib = rootProject.ext.espressoContribDependency
     def espressoIntents = rootProject.ext.espressoIntentsDependency
     def espressoIdlingResource = rootProject.ext.espressoIdlingResDependency
 
 
 
-    // Support Libraries
-    compile supportLib.appCompat
-    compile supportLib.support
-    compile supportLib.design
-    compile supportLib.cardView
-    compile supportLib.recyclerView
-    compile supportLib.constraintLayout
+    // AndroidX Libraries
+    implementation supportLib.appCompat
+    implementation supportLib.support
+    implementation supportLib.material
+    implementation supportLib.cardView
+    implementation supportLib.recyclerView
+    implementation supportLib.constraintLayout
 
     // Rx
-    compile rx.rxAndroid
-    compile rx.rxJava
-    compile rx.rxJavaInterop
+    implementation rx.rxAndroid
+    implementation rx.rxJava
 
     // Dagger
-    compile dagger.dagger
+    implementation dagger.dagger
     annotationProcessor dagger.daggerApt
-    provided 'javax.annotation:jsr250-api:1.0'
-    compile 'javax.inject:javax.inject:1'
+    compileOnly 'javax.annotation:jsr250-api:1.0'
+    implementation 'javax.inject:javax.inject:1'
 
 
     // ButterKnife
-    compile butterKnife.butterknife
+    implementation butterKnife.butterknife
     annotationProcessor butterKnife.butterknifeApt
 
     // Retrofit
-    compile retrofit.retrofit
-    compile retrofit.rxJavaAdapter
-    compile retrofit.gsonConverter
+    implementation retrofit.retrofit
+    implementation retrofit.rxJavaAdapter
+    implementation retrofit.gsonConverter
 
     // okhttp
-    compile okhttp.okhttp
-    compile okhttp.logging
+    implementation okhttp.okhttp
+    implementation okhttp.logging
 
     // Stetho
-    compile stetho.stetho
-    compile stetho.networkHelper
+    implementation stetho.stetho
+    implementation stetho.networkHelper
 
     // AutoValue
     annotationProcessor autoValue.autoValueApt
-    provided autoValue.autoValueProvided
+    compileOnly autoValue.autoValueProvided
     annotationProcessor autoValue.gsonApt
-    provided autoValue.gsonProvided
+    compileOnly autoValue.gsonProvided
     annotationProcessor autoValue.parcelApt
-    compile autoValue.parcelAdapter
+    implementation autoValue.parcelAdapter
 
     // Others
-    compile gson
-    compile sqlBrite
-    compile calligraphy
-    compile timber
-    compile exoPlayer
-    compile picasso
+    implementation gson
+    implementation sqlBrite
+    implementation calligraphy
+    implementation timber
+    implementation exoPlayer
+    implementation picasso
 
 
     // Local unit test
-    testCompile junit
-    testCompile mockito
+    testImplementation junit
+    testImplementation mockito
     testAnnotationProcessor dagger.daggerApt
 
     // UI test
-    androidTestCompile(espresso, {
-        exclude group: espressoExclude.group1, module: espressoExclude.module1
-        exclude group: espressoExclude.group2, module: espressoExclude.module2
-        exclude group: espressoExclude.group3, module: espressoExclude.module3
-        exclude group: espressoExclude.group4, module: espressoExclude.module4
-        exclude group: espressoExclude.group5, module: espressoExclude.module5
-    })
-
-    androidTestCompile(espressoContrib, {
-        exclude group: espressoExclude.group1, module: espressoExclude.module1
-        exclude group: espressoExclude.group2, module: espressoExclude.module2
-        exclude group: espressoExclude.group3, module: espressoExclude.module3
-        exclude group: espressoExclude.group4, module: espressoExclude.module4
-        exclude group: espressoExclude.group5, module: espressoExclude.module5
-    })
-
-    androidTestCompile(espressoIntents, {
-        exclude group: espressoExclude.group1, module: espressoExclude.module1
-    })
-
-    compile espressoIdlingResource
+    androidTestImplementation espresso
+    androidTestImplementation espressoContrib
+    androidTestImplementation espressoIntents
+    implementation espressoIdlingResource
 
 
-}
-
-configurations.all {
-    resolutionStrategy.force "com.android.support:support-annotations:$supportLibraryVersion"
 }
